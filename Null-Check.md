@@ -2,39 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Kotlin Null Safety Cheat Sheet</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            max-width: 900px;
-            margin: auto;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        h1, h2, h3 {
-            color: #6f42c1;
-        }
-        pre {
-            background: #f6f8fa;
-            padding: 12px;
-            border-radius: 6px;
-            overflow-x: auto;
-        }
-        code {
-            color: #d63384;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-        }
-        th {
-            background: #f0f0f0;
-        }
-    </style>
+    
+    
 </head>
 <body>
 
