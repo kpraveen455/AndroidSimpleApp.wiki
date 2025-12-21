@@ -62,6 +62,34 @@ var nickname: String? = null // ✅
 }
 </code></pre>
 
+The with function is used when you want to call multiple methods or access multiple properties on the same object without repeating the object's name.
+
+1. How with Works
+Non-Extension: Unlike apply or let, with is a standalone function. You pass the object as an argument: with(object) { ... }.
+
+The Receiver (this): Inside the block, the object becomes this. You can access its properties (name, age) directly.
+
+Return Value: It returns the result of the last expression in the block (though in your example, the result is Unit because println doesn't return anything).
+
+2. Comparison: Standard vs. with
+Standard (Repetitive):
+
+Kotlin
+
+println(user.name)
+println(user.age)
+println(user.email)
+Using with (Clean):
+
+Kotlin
+
+with(user) {
+    println(name) // 'this' is implied
+    println(age)
+}
+
+
+
 <h2>Scope Function Summary</h2>
 <table>
 <tr>
