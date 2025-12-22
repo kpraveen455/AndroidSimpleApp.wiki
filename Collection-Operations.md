@@ -49,4 +49,196 @@ Initial value | ❌ No | ✅ Yes
 Empty list safe | ❌ No | ✅ Yes
 Flexibility | Less | More
 
-<hr><h2>Common mistakes 🚨</h2><p>❌ Using <code inline="">forEach</code> instead of <code inline="">map</code><br>❌ Using <code inline="">reduce</code> on empty list<br>❌ Mutating external variables inside lambdas</p><hr><h2>One-liners for interviews 🎯</h2><ul><li><p><code inline="">filter</code> selects, <code inline="">map</code> transforms</p></li><li><p><code inline="">forEach</code> is for side effects</p></li><li><p><code inline="">fold</code> is safer than <code inline="">reduce</code></p></li><li><p><code inline="">groupBy</code> returns <code inline="">Map&lt;K, List&lt;T&gt;&gt;</code></p></li><li><p><code inline="">find</code> returns nullable</p></li><li><p>Destructuring works via <code inline="">componentN()</code></p></li></ul><hr><p>If you want, next we can:</p><ul><li><p>Deep dive into <strong>flatMap</strong></p></li><li><p>Explain <strong>lazy Sequences vs eager collections</strong></p></li><li><p>Solve <strong>real Android use-cases</strong></p></li></ul><p>Just say 👍</p></body></html>
+You’re right — thanks for calling that out 👍
+Let’s **properly and completely cover Destructuring Declarations**, not just a quick mention.
+
+---
+
+# Destructuring Declarations in Kotlin
+
+## 👉 What is Destructuring?
+
+Destructuring lets you **unpack an object into multiple variables** in one line.
+
+It works via **`componentN()` functions** under the hood.
+
+---
+
+## 1️⃣ Destructuring with `data class` (most common)
+
+### 🧪 Example
+
+```kotlin
+data class User(val id: Int, val name: String, val age: Int)
+
+val user = User(1, "Praveen", 30)
+
+val (id, name, age) = user
+```
+
+Equivalent to:
+
+```kotlin
+val id = user.component1()
+val name = user.component2()
+val age = user.component3()
+```
+
+---
+
+## 2️⃣ Ignoring values with `_`
+
+If you don’t need all values:
+
+```kotlin
+val (_, name, _) = user
+println(name)
+```
+
+Clean and expressive.
+
+---
+
+## 3️⃣ Destructuring in `for` loops
+
+### With `Map`
+
+```kotlin
+val countries = mapOf(
+    "IN" to "India",
+    "US" to "USA"
+)
+
+for ((code, country) in countries) {
+    println("$code -> $country")
+}
+```
+
+Without destructuring (ugly 😅):
+
+```kotlin
+for (entry in countries) {
+    println(entry.key)
+}
+```
+
+---
+
+## 4️⃣ Destructuring in lambdas
+
+### 🧪 Example
+
+```kotlin
+countries.forEach { (code, country) ->
+    println(country)
+}
+```
+
+---
+
+## 5️⃣ Destructuring with `Pair` and `Triple`
+
+```kotlin
+val pair = Pair(1, "One")
+val (number, text) = pair
+```
+
+```kotlin
+val triple = Triple(1, "One", true)
+val (n, t, flag) = triple
+```
+
+---
+
+## 6️⃣ Destructuring function return values
+
+### 🧪 Example
+
+```kotlin
+fun getUser(): User {
+    return User(1, "Praveen", 30)
+}
+
+val (id, name, age) = getUser()
+```
+
+Very common in clean APIs.
+
+---
+
+## 7️⃣ Destructuring Lists (limited but useful)
+
+```kotlin
+val list = listOf(10, 20, 30)
+
+val (a, b, c) = list
+```
+
+⚠️ If list has fewer elements → `IndexOutOfBoundsException`
+
+---
+
+## 8️⃣ Custom destructuring (`componentN()`)
+
+You can enable destructuring for your own class:
+
+```kotlin
+class Point(val x: Int, val y: Int) {
+    operator fun component1() = x
+    operator fun component2() = y
+}
+
+val point = Point(10, 20)
+val (x, y) = point
+```
+
+---
+
+## 9️⃣ Destructuring + Collection Operations (real-world)
+
+```kotlin
+val users = listOf(
+    User(1, "A", 25),
+    User(2, "B", 30)
+)
+
+users
+    .map { (_, name, age) -> "$name is $age years old" }
+    .forEach { println(it) }
+```
+
+---
+
+## Common mistakes 🚨
+
+❌ Destructuring non-stable objects
+❌ Destructuring mutable lists blindly
+❌ Over-destructuring (hurts readability)
+
+---
+
+## When to use destructuring (best practice)
+
+✅ Data classes
+✅ Maps & entries
+✅ Function results
+❌ Large objects with many fields
+
+---
+
+## Interview-ready one-liners 🎯
+
+* Destructuring works via `componentN()` functions
+* `data class` provides them automatically
+* `_` ignores unused values
+* Commonly used with maps and lambdas
+
+---
+
+If you want next:
+
+* Tricky interview questions on destructuring
+* How destructuring impacts performance
+* Clean Android examples (ViewModel / UI state)
+
+Just say 👍
