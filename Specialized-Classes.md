@@ -48,4 +48,84 @@ sealed interface | Flexible state/event modeling
 object | Singleton
 companion object | Static members
 
-<hr><p>If you want, next we can:</p><ul><li><p>Compare <strong>sealed class vs enum</strong> (very common interview Q)</p></li><li><p>Show <strong>real Android examples</strong> (UI State, ViewModel)</p></li><li><p>Do <strong>interview-style questions &amp; answers</strong></p></li></ul><p>Just say the word 👍</p></body></html>
+
+
+***
+
+
+
+In Kotlin, a **Companion Object** is a special object tied to a class rather than an instance. It allows you to call members (methods or properties) using just the class name, similar to `static` members in Java.
+
+While usually anonymous, you can actually give a companion object a **specific name**.
+
+### 1. The Syntax
+
+By default, a companion object is named `Companion`. However, you can provide a custom name immediately after the `companion object` keywords.
+
+```kotlin
+class DatabaseConnection {
+    // We name the companion object "Factory"
+    companion object Factory {
+        fun create(): DatabaseConnection = DatabaseConnection()
+    }
+}
+
+```
+
+### 2. How to Call It
+
+You have two ways to access the members:
+
+1. **Class Name (Standard):** You can ignore the name entirely.
+```kotlin
+val conn = DatabaseConnection.create() 
+
+```
+
+
+2. **Explicit Name:** You can include the name in the call.
+```kotlin
+val conn = DatabaseConnection.Factory.create()
+
+```
+
+
+
+### 3. Why give it a name?
+
+#### A. Improved Readability (Semantic Meaning)
+
+Giving the object a name like `Factory`, `Defaults`, or `Config` provides context to what the static-like members are actually doing.
+
+#### B. Java Interoperability (The Most Common Reason)
+
+In Kotlin, you just call `ClassName.method()`. But in **Java**, Kotlin's companion objects are compiled into inner classes.
+
+* **Without a name:** Java must call `DatabaseConnection.Companion.create();`
+* **With a name:** Java calls `DatabaseConnection.Factory.create();`
+
+This makes the code look much more natural and professional when your Kotlin code is being used by Java developers.
+
+#### C. Implementing Interfaces
+
+Sometimes a companion object needs to implement an interface. Naming it helps clarify its role as an implementation of that interface.
+
+```kotlin
+interface Validator<T> {
+    fun isValid(value: T): Boolean
+}
+
+class User(val email: String) {
+    // Named companion implementing an interface
+    companion object EmailValidator : Validator<User> {
+        override fun isValid(value: User): Boolean = value.email.contains("@")
+    }
+}
+
+```
+
+### Summary
+
+* **Default Name:** If you don't provide one, it is called `Companion`.
+* **Custom Name:** You can name it (e.g., `Factory`) to make it clearer or to provide better naming for Java consumers.
+* **Access:** It doesn't change how you call it in Kotlin (`Class.member`), but it changes the path in Java (`Class.Name.member`).
